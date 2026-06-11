@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messy Room — 3D (three.js)</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1b1d22; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    #app { position: fixed; inset: 0; }
+    canvas { display: block; }
+
+    #hud {
+      position: fixed; left: 16px; top: 14px; z-index: 10;
+      color: #e7e9ee; pointer-events: none; user-select: none;
+      text-shadow: 0 1px 2px rgba(0,0,0,.6);
+    }
+    #hud h1 { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+    #hud p  { font-size: 12px; opacity: .75; margin-top: 3px; }
+
+    #panel {
+      position: fixed; right: 14px; top: 14px; z-index: 10;
+      background: rgba(20,22,28,.72); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+      padding: 12px 14px; color: #d7dae1; font-size: 12px; width: 210px;
+    }
+    #panel .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+    #panel label { opacity: .85; }
+    #panel button {
+      width: 100%; margin-top: 6px; cursor: pointer;
+      background: #3a4a63; color: #eaf0ff; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 600;
+    }
+    #panel button:hover { background: #46587a; }
+    #panel input[type="range"] { width: 110px; }
+    #panel .hint { opacity: .55; font-size: 11px; margin-top: 10px; line-height: 1.4; }
+
+    #loader {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      background: #1b1d22; color: #aeb6bd; font-size: 13px; transition: opacity .5s ease;
+    }
+    #loader.hide { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud">
+    <h1>Messy Room — 3D recreation</h1>
+    <p>Drag to orbit · scroll to zoom · right-drag to pan</p>
+  </div>
+
+  <div id="panel">
+    <div class="row">
+      <label for="spin">Auto-rotate</label>
+      <input id="spin" type="checkbox" />
+    </div>
+    <div class="row">
+      <label for="time">Light</label>
+      <input id="time" type="range" min="0" max="100" value="55" />
+    </div>
+    <button id="iso">Reset to isometric view</button>
+    <div class="hint">Recreated with three.js / WebGL — toon shading + outlines.</div>
+  </div>
+
+  <div id="loader">Loading 3D room…</div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
