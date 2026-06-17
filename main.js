@@ -353,6 +353,256 @@ const texSisters = makeCanvas(400, 560, (ctx, w, h) => {
   ctx.fillStyle = '#6a1014'; ctx.font = '18px Georgia, serif';
   ctx.fillText('FIRST AND LAST AND ALWAYS', w / 2, h - 48);
 });
+const texJarFlies = makeCanvas(600, 800, (ctx, w, h) => {
+  // Album-style still life: muted sepia photo, jar on debris (Jar of Flies).
+  const sky = ctx.createLinearGradient(0, 0, 0, h * 0.55);
+  sky.addColorStop(0, '#d4cec4');
+  sky.addColorStop(1, '#a8a090');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h);
+  const ground = ctx.createLinearGradient(0, h * 0.45, 0, h);
+  ground.addColorStop(0, '#8a7e6e');
+  ground.addColorStop(1, '#5c5248');
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, h * 0.48, w, h * 0.52);
+
+  for (let i = 0; i < 18; i++) {
+    ctx.strokeStyle = `rgba(45,38,28,${0.25 + Math.random() * 0.35})`;
+    ctx.lineWidth = 1.5 + Math.random() * 3;
+    ctx.beginPath();
+    const x = 40 + Math.random() * (w - 80);
+    const y = h * 0.55 + Math.random() * h * 0.35;
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + (Math.random() - 0.5) * 90, y + (Math.random() - 0.5) * 40);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 12; i++) {
+    ctx.fillStyle = `rgba(55,48,32,${0.35 + Math.random() * 0.4})`;
+    ctx.beginPath();
+    ctx.ellipse(60 + Math.random() * (w - 120), h * 0.62 + Math.random() * h * 0.28, 8 + Math.random() * 14, 4 + Math.random() * 6, Math.random(), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const jx = w * 0.5;
+  const jy = h * 0.52;
+  ctx.fillStyle = 'rgba(70,62,48,0.5)';
+  ctx.beginPath();
+  ctx.ellipse(jx, jy + 95, 95, 28, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(180,175,160,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(jx, jy - 55, 72, 22, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(200,195,180,0.25)';
+  ctx.fillRect(jx - 58, jy - 75, 116, 18);
+
+  const jarGrad = ctx.createLinearGradient(jx - 70, jy - 80, jx + 70, jy + 100);
+  jarGrad.addColorStop(0, 'rgba(220,215,200,0.55)');
+  jarGrad.addColorStop(0.45, 'rgba(160,155,140,0.35)');
+  jarGrad.addColorStop(1, 'rgba(120,115,100,0.45)');
+  ctx.fillStyle = jarGrad;
+  ctx.beginPath();
+  ctx.moveTo(jx - 68, jy - 70);
+  ctx.lineTo(jx - 75, jy + 85);
+  ctx.quadraticCurveTo(jx, jy + 105, jx + 75, jy + 85);
+  ctx.lineTo(jx + 68, jy - 70);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(90,85,75,0.6)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(jx - 25, jy - 10, 35, -0.8, 0.4);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(jx + 30, jy + 30, 22, 0.5, 2.2);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1a1610';
+  for (let i = 0; i < 28; i++) {
+    const fx = jx + (Math.random() - 0.5) * 100;
+    const fy = jy + (Math.random() - 0.5) * 120;
+    if (Math.hypot(fx - jx, fy - jy) < 65) {
+      ctx.beginPath();
+      ctx.ellipse(fx, fy, 2 + Math.random() * 3, 1.5 + Math.random() * 2, Math.random() * Math.PI, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle = '#2a2218';
+  ctx.beginPath();
+  ctx.ellipse(jx + 15, jy + 20, 8, 5, 0.4, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(80,60,40,0.12)';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = 'rgba(255,240,200,0.08)';
+  ctx.fillRect(0, 0, w, h * 0.4);
+
+  ctx.fillStyle = '#2a2420';
+  ctx.textAlign = 'center';
+  ctx.font = '22px Georgia, serif';
+  ctx.fillText('alice in chains', w / 2, h - 78);
+  ctx.font = 'italic 42px Georgia, serif';
+  ctx.fillText('Jar of Flies', w / 2, h - 32);
+});
+
+const texCreep = makeCanvas(600, 800, (ctx, w, h) => {
+  // Creep single art: underwater swimmer, deep blue, dreamlike haze.
+  const water = ctx.createLinearGradient(0, 0, 0, h);
+  water.addColorStop(0, '#4a8ab0');
+  water.addColorStop(0.35, '#2a6088');
+  water.addColorStop(0.7, '#1a4060');
+  water.addColorStop(1, '#0c2840');
+  ctx.fillStyle = water;
+  ctx.fillRect(0, 0, w, h);
+
+  for (let i = 0; i < 9; i++) {
+    const x = w * 0.15 + i * w * 0.09;
+    const ray = ctx.createLinearGradient(x, 0, x + 40, h);
+    ray.addColorStop(0, 'rgba(255,255,255,0.18)');
+    ray.addColorStop(0.5, 'rgba(200,230,255,0.06)');
+    ray.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = ray;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + 55 + i * 8, 0);
+    ctx.lineTo(x + 25, h);
+    ctx.lineTo(x - 30, h);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  for (let i = 0; i < 80; i++) {
+    ctx.beginPath();
+    ctx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const sx = w * 0.52;
+  const sy = h * 0.48;
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.rotate(-0.15);
+  ctx.fillStyle = 'rgba(230,235,240,0.92)';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 38, 52, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(210,218,225,0.88)';
+  ctx.beginPath();
+  ctx.ellipse(-55, 8, 18, 12, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(55, 8, 18, 12, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(200,208,218,0.85)';
+  ctx.fillRect(-22, 45, 44, 75);
+  ctx.beginPath();
+  ctx.moveTo(-22, 120);
+  ctx.lineTo(-8, 165);
+  ctx.lineTo(8, 165);
+  ctx.lineTo(22, 120);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-22, 55);
+  ctx.lineTo(-75, 25);
+  ctx.lineTo(-70, 12);
+  ctx.lineTo(-18, 48);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(22, 55);
+  ctx.lineTo(78, 30);
+  ctx.lineTo(72, 18);
+  ctx.lineTo(18, 48);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  const haze = ctx.createRadialGradient(sx, sy, 40, sx, sy, 280);
+  haze.addColorStop(0, 'rgba(100,160,200,0.15)');
+  haze.addColorStop(1, 'rgba(10,30,50,0.45)');
+  ctx.fillStyle = haze;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 20px Arial, sans-serif';
+  ctx.fillText('STONE TEMPLE PILOTS', w / 2, 52);
+  ctx.font = 'bold 88px "Arial Black", Impact, sans-serif';
+  ctx.fillText('Creep', w / 2, h - 68);
+  ctx.font = '16px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.fillText('unplugged session', w / 2, h - 38);
+});
+
+const texUnpluggedShow = makeCanvas(600, 800, (ctx, w, h) => {
+  // Gig poster announcing an acoustic unplugged night.
+  ctx.fillStyle = '#12100e';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#1e1a16';
+  ctx.fillRect(24, 24, w - 48, h - 48);
+  ctx.strokeStyle = '#c8a040';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(30, 30, w - 60, h - 60);
+
+  ctx.fillStyle = '#f0e8d0';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 28px Impact, sans-serif';
+  ctx.fillText('PRESENTS', w / 2, 78);
+  ctx.font = 'bold 72px Impact, "Arial Black", sans-serif';
+  ctx.fillText('UNPLUGGED', w / 2, 155);
+  ctx.fillStyle = '#c8a040';
+  ctx.font = 'bold 34px Impact, sans-serif';
+  ctx.fillText('LIVE & ACOUSTIC', w / 2, 200);
+
+  ctx.strokeStyle = 'rgba(240,232,208,0.35)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(80, 228);
+  ctx.lineTo(w - 80, 228);
+  ctx.stroke();
+
+  ctx.fillStyle = '#e8e0c8';
+  ctx.font = 'bold 38px Georgia, serif';
+  ctx.fillText('ONE NIGHT ONLY', w / 2, 280);
+  ctx.font = '26px Georgia, serif';
+  ctx.fillText('FRIDAY  •  DOORS 8 PM', w / 2, 330);
+
+  ctx.fillStyle = 'rgba(200,160,80,0.2)';
+  ctx.beginPath();
+  ctx.arc(w / 2, h * 0.52, 110, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#c8a040';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.strokeStyle = '#d8ccb0';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(w / 2 - 30, h * 0.5, 38, 0.4, Math.PI - 0.4);
+  ctx.stroke();
+  ctx.fillStyle = '#2a2420';
+  ctx.fillRect(w / 2 - 8, h * 0.5 - 55, 16, 95);
+  ctx.beginPath();
+  ctx.arc(w / 2, h * 0.5 + 42, 14, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#f0e8d0';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.fillText('PARAMOUNT THEATRE', w / 2, h - 118);
+  ctx.font = '22px sans-serif';
+  ctx.fillStyle = '#c8a040';
+  ctx.fillText('SEATTLE, WA', w / 2, h - 82);
+  ctx.fillStyle = 'rgba(240,232,208,0.7)';
+  ctx.font = '18px sans-serif';
+  ctx.fillText('TICKETS AT THE DOOR  •  ALL AGES', w / 2, h - 48);
+});
 
 // Target / bullseye poster
 const texTarget = makeCanvas(360, 470, (ctx, w, h) => {
@@ -954,7 +1204,8 @@ function poster(tex, w, h, pos, wall) {
 
   const inset = WALL_ART_CLEARANCE + 0.02;
   if (wall === WALL_1) { g.position.set(pos.x, pos.y, WALL_INNER[WALL_1] + inset); }
-  else { g.position.set(WALL_INNER[WALL_2] - inset, pos.y, pos.x); g.rotation.y = -Math.PI / 2; }
+  else if (wall === WALL_2) { g.position.set(WALL_INNER[WALL_2] - inset, pos.y, pos.x); g.rotation.y = -Math.PI / 2; }
+  else if (wall === 'left') { g.position.set(WALL_INNER.leftX + inset, pos.y, pos.x); g.rotation.y = Math.PI / 2; }
   if (pos.rot) g.rotation.z = pos.rot;
   room.add(g);
   return g;
@@ -964,6 +1215,10 @@ poster(texTarget, 2.6, 3.6, { x: -3.9, y: 6.4 }, WALL_1);
 poster(texSwirl, 3.6, 3.2, { x: 0.2, y: 6.6, rot: 0.05 }, WALL_1);
 poster(texBeetle, 2.8, 3.7, { x: 4.6, y: 6.3, rot: -0.04 }, WALL_1);
 poster(texSisters, 3.2, 4.6, { x: -2.5, y: 6.0 }, WALL_2);
+// Left wall, between wardrobe/closet area and amplifier: grunge-inspired posters.
+poster(texJarFlies, 2.9, 3.9, { x: -6.7, y: 6.0, rot: -0.02 }, 'left');
+poster(texCreep, 2.8, 3.8, { x: -3.5, y: 6.2, rot: 0.03 }, 'left');
+poster(texUnpluggedShow, 2.6, 3.6, { x: -0.7, y: 6.1, rot: -0.01 }, 'left');
 
 // Mirror on wall 2 (slightly tilted, broken-glass vibe)
 (function mirror() {
@@ -1005,8 +1260,147 @@ poster(texSisters, 3.2, 4.6, { x: -2.5, y: 6.0 }, WALL_2);
   room.add(rugG);
 })();
 
+// Soft cotton blanket — off-white with pale blue stripes and cloudy nap.
+function softBlanketTex(stripe = '#b4d0e4', base = '#f0ede6') {
+  const t = makeCanvas(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1400; i++) {
+      const g = 228 + Math.random() * 28;
+      ctx.fillStyle = `rgba(${g},${g - 1},${g - 5},${0.06 + Math.random() * 0.14})`;
+      const r = 2 + Math.random() * 10;
+      ctx.beginPath();
+      ctx.arc(Math.random() * w, Math.random() * h, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (let y = 0; y < h; y += 3) {
+      ctx.fillStyle = `rgba(0,0,0,${y % 6 ? 0.018 : 0.028})`;
+      ctx.fillRect(0, y, w, 1);
+    }
+    const stripeW = 20;
+    for (let x = 0; x < w + stripeW; x += stripeW * 2) {
+      ctx.fillStyle = stripe;
+      ctx.globalAlpha = 0.28 + Math.random() * 0.18;
+      ctx.fillRect(x, 0, stripeW * 0.65, h);
+    }
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 500; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.04)';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1, 1 + Math.random() * 2);
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2.4, 1.8);
+  return t;
+}
+
+function pillowTex(base = '#ebe8e0') {
+  const t = makeCanvas(128, 128, (ctx, w, h) => {
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 600; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.05)';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1, 1 + Math.random() * 2);
+    }
+    for (let y = 10; y < h; y += 18) {
+      for (let x = 10; x < w; x += 18) {
+        ctx.fillStyle = 'rgba(0,0,0,0.035)';
+        ctx.beginPath();
+        ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+// Woven cotton — fitted sheet / pillowcase nap.
+function fittedSheetTex(base = '#4a5230', thread = '#5a6438') {
+  const rnd = seededRng(418);
+  const t = makeCanvas(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 2) {
+      for (let x = 0; x < w; x += 2) {
+        const warp = (x + y * 3) % 5 === 0;
+        const weft = (x * 2 - y) % 5 === 0;
+        if (warp || weft) {
+          ctx.fillStyle = warp && weft ? thread : (warp ? '#556030' : '#4e5828');
+          ctx.globalAlpha = 0.1 + rnd() * 0.1;
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 10; i++) {
+      ctx.strokeStyle = `rgba(30,28,22,${0.025 + rnd() * 0.035})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      let px = rnd() * w, py = rnd() * h;
+      ctx.moveTo(px, py);
+      for (let j = 0; j < 5; j++) {
+        px += (rnd() - 0.5) * 36;
+        py += (rnd() - 0.5) * 28;
+        ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    for (let i = 0; i < 700; i++) {
+      ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)';
+      ctx.fillRect(rnd() * w, rnd() * h, 1, 1 + rnd() * 2);
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(3.2, 2.4);
+  return t;
+}
+
+function linenFoldNoise(x, z, seed = 1) {
+  return (
+    Math.sin(x * 0.82 + z * 0.38 + seed * 1.7) * 0.052 +
+    Math.sin(x * 1.85 - z * 1.25 + seed * 2.3) * 0.026 +
+    Math.sin(x * 3.1 + z * 2.6 + seed) * 0.013 +
+    Math.cos(x * 0.42 - z * 0.58 + seed * 0.5) * 0.034
+  );
+}
+
+function buildDrapedLinen(w, d, segX, segZ, heightFn, color, matOpts = {}, outline = 0.024) {
+  const geo = new THREE.PlaneGeometry(w, d, segX, segZ);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    pos.setY(i, heightFn(x, z));
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  return outlined(geo, toon(color, matOpts), outline);
+}
+
+function buildWorldDrapedLinen(cx, cz, w, d, segX, segZ, worldHeightFn, color, matOpts, outline, rotZ = 0, rotY = 0) {
+  const geo = new THREE.PlaneGeometry(w, d, segX, segZ);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const cosZ = Math.cos(rotZ), sinZ = Math.sin(rotZ);
+  const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+  for (let i = 0; i < pos.count; i++) {
+    const lx = pos.getX(i), lz = pos.getZ(i);
+    let rx = lx * cosY - lz * sinY;
+    let rz = lx * sinY + lz * cosY;
+    const wx = cx + rx * cosZ - rz * sinZ;
+    const wz = cz + rx * sinZ + rz * cosZ;
+    pos.setX(i, wx);
+    pos.setY(i, worldHeightFn(wx, wz, lx, lz));
+    pos.setZ(i, wz);
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  return outlined(geo, toon(color, matOpts), outline);
+}
+
 // ===========================================================================
-//  BED  (+ sleeping figure)
+//  BED
 // ===========================================================================
 (function bed() {
   const g = new THREE.Group();
@@ -1031,74 +1425,116 @@ poster(texSisters, 3.2, 4.6, { x: -2.5, y: 6.0 }, WALL_2);
   frame.position.y = 1.0;
   g.add(frame);
 
-  // mattress / fitted sheet
-  const fitted = box(8.2, 0.35, 5.2, '#4a5230');
-  fitted.position.y = 1.55;
+  const MATTRESS_TOP = 1.725;
+  const MATT_HW = 4.1;
+  const MATT_HD = 2.6;
+
+  function mattressTop(x, z) {
+    const nx = x / MATT_HW, nz = z / MATT_HD;
+    if (Math.abs(nx) > 1.08 || Math.abs(nz) > 1.08) return MATTRESS_TOP - 0.1;
+    const dome = (1 - nx * nx) * (1 - nz * nz) * 0.035;
+    return MATTRESS_TOP + dome;
+  }
+
+  const PILLOWS = [
+    { cx: -3.0, cz: 0.15, hw: 1.05, hd: 1.65, base: 1.88, peak: 2.48 },
+    { cx: -3.12, cz: -0.32, hw: 0.95, hd: 1.55, base: 2.05, peak: 2.66 },
+  ];
+
+  function pillowSurface(x, z) {
+    let h = -Infinity;
+    for (const p of PILLOWS) {
+      const dx = (x - p.cx) / p.hw;
+      const dz = (z - p.cz) / p.hd;
+      const d2 = dx * dx + dz * dz;
+      if (d2 < 1) {
+        const cap = Math.sqrt(1 - d2);
+        h = Math.max(h, p.base + (p.peak - p.base) * cap);
+      }
+    }
+    return h;
+  }
+
+  function bedSurface(x, z) {
+    return Math.max(mattressTop(x, z), pillowSurface(x, z));
+  }
+
+  // mattress volume (mostly hidden under the fitted sheet)
+  const mattress = box(8.2, 0.35, 5.2, '#3d4428');
+  mattress.position.y = 1.55;
+  g.add(mattress);
+
+  // fitted sheet — woven texture, tucks at edges, follows mattress dome
+  const sheetOpts = { map: fittedSheetTex(), unique: true };
+  const fitted = buildDrapedLinen(8.3, 5.28, 32, 24, (x, z) => {
+    let y = mattressTop(x, z) + 0.018;
+    y += linenFoldNoise(x, z, 0.4) * 0.014;
+    const ex = Math.abs(x) / 4.15, ez = Math.abs(z) / 2.64;
+    const edge = Math.max(ex, ez);
+    if (edge > 0.9) y -= (edge - 0.9) * 0.42;
+    return y;
+  }, '#4a5230', sheetOpts, 0.018);
   g.add(fitted);
-  const sheetEdge = box(8.25, 0.12, 5.25, '#5a6438');
-  sheetEdge.position.y = 1.38;
-  g.add(sheetEdge);
 
-  // mauve duvet + rumpled blanket layers
-  const duvet = new THREE.Group();
-  const dColor = '#7a4f60';
-  const d1 = box(7.4, 0.55, 4.4, dColor); d1.position.set(0.3, 2.0, 0.15); duvet.add(d1);
-  const d2 = box(3.4, 0.45, 4.0, '#6e4456'); d2.position.set(-2.1, 2.28, 0.05); d2.rotation.z = 0.08; duvet.add(d2);
-  const d3 = box(2.6, 0.4, 3.6, '#84596b'); d3.position.set(2.4, 2.22, 0.25); d3.rotation.z = -0.04; duvet.add(d3);
-  g.add(duvet);
-  const blanket = box(4.8, 0.28, 3.2, '#5a3848');
-  blanket.position.set(1.8, 2.45, 0.5);
-  blanket.rotation.set(0.12, 0.15, -0.18);
-  g.add(blanket);
+  // soft rumpled blanket — draped layers that conform to mattress + pillows
+  const blanketOpts = { map: softBlanketTex(), unique: true };
+  const blanketHiOpts = { map: softBlanketTex('#c8dce8', '#f5f3ed'), unique: true };
+  const blanketLoOpts = { map: softBlanketTex('#a8c4dc', '#e8e5de'), unique: true };
+  const bedding = new THREE.Group();
 
-  // two pillows with fold creases
-  const pillow1 = box(2.2, 0.55, 3.4, '#cfc7b4');
-  pillow1.position.set(-3.0, 2.15, 0.15);
+  function blanketLayer(cx, cz, w, d, yLift, foldSeed, foldAmp, color, opts, rotZ = 0, rotY = 0) {
+    return buildWorldDrapedLinen(
+      cx, cz, w, d, 24, 18,
+      (wx, wz, lx, lz) => {
+        const ex = Math.abs(lx) / (w * 0.5);
+        const ez = Math.abs(lz) / (d * 0.5);
+        const edge = THREE.MathUtils.smoothstep(1.05, 0.5, Math.max(ex, ez));
+        return bedSurface(wx, wz) + yLift + linenFoldNoise(wx, wz, foldSeed) * foldAmp * edge;
+      },
+      color, opts, 0.02, rotZ, rotY,
+    );
+  }
+
+  bedding.add(blanketLayer(0.25, 0.12, 7.5, 4.5, 0.05, 1.1, 0.09, '#f0ede6', blanketOpts));
+  bedding.add(blanketLayer(-2.0, 0.02, 3.8, 4.1, 0.11, 2.4, 0.1, '#f5f3ed', blanketHiOpts, 0.09));
+  bedding.add(blanketLayer(2.3, 0.22, 2.8, 3.7, 0.09, 3.2, 0.085, '#ebe8e0', blanketLoOpts, -0.05));
+  bedding.add(blanketLayer(1.6, 0.45, 5.0, 3.3, 0.16, 4.5, 0.11, '#f2f0ea', blanketHiOpts, -0.16, 0.12));
+  bedding.add(blanketLayer(2.8, 0.65, 2.4, 2.6, 0.22, 5.8, 0.095, '#f5f3ed', blanketOpts, -0.22, 0.18));
+  bedding.add(blanketLayer(-0.4, -0.15, 1.6, 2.0, 0.13, 6.6, 0.08, '#eceae3', blanketLoOpts, 0.1, 0.04));
+  g.add(bedding);
+
+  // soft puffy pillows — volume + draped pillowcase that follows the puff
+  const pillowOpts = { map: pillowTex(), unique: true };
+  const pillowHiOpts = { map: pillowTex('#f2efe8'), unique: true };
+
+  function pillowCase(cx, cz, w, d, hw, hd, base, peak, color, opts, rotZ = 0, rotY = 0) {
+    return buildWorldDrapedLinen(cx, cz, w, d, 18, 14, (wx, wz, lx, lz) => {
+      const ex = Math.abs(lx) / (w * 0.48), ez = Math.abs(lz) / (d * 0.48);
+      const edge = THREE.MathUtils.smoothstep(1.08, 0.35, Math.max(ex, ez));
+      const dx = (wx - cx) / hw, dz = (wz - cz) / hd;
+      const d2 = dx * dx + dz * dz;
+      const cap = d2 < 1 ? Math.sqrt(1 - d2) : 0;
+      const h = base + (peak - base) * cap;
+      return h + 0.028 + linenFoldNoise(wx, wz, cx * 3.1 + cz) * 0.014 * edge;
+    }, color, opts, 0.016, rotZ, rotY);
+  }
+
+  const pillow1 = roundBox(2.2, 0.62, 3.4, 0.3, '#d8d4ca', { outline: 0.028, segs: 8 });
+  pillow1.position.set(-3.0, 2.18, 0.15);
   pillow1.rotation.z = 0.06;
   g.add(pillow1);
-  const pillow2 = box(2.0, 0.5, 3.2, '#c5bdb0');
-  pillow2.position.set(-3.15, 2.35, -0.35);
-  pillow2.rotation.set(-0.08, 0.05, 0.12);
+  g.add(pillowCase(-3.0, 0.15, 2.2, 3.4, 1.05, 1.65, 1.88, 2.48, '#ebe8e0', pillowOpts, 0.06));
+
+  const pillow2 = roundBox(2.0, 0.56, 3.2, 0.28, '#d0ccc4', { outline: 0.026, segs: 8 });
+  pillow2.position.set(-3.12, 2.38, -0.32);
+  pillow2.rotation.set(-0.07, 0.05, 0.11);
   g.add(pillow2);
-  const crease = plainBox(1.8, 0.06, 0.08, '#b8b0a4');
-  crease.position.set(-3.0, 2.42, 0.2);
+  g.add(pillowCase(-3.12, -0.32, 2.0, 3.2, 0.95, 1.55, 2.05, 2.66, '#e6e3db', pillowHiOpts, 0.11, 0.05));
+  const crease = roundBox(1.7, 0.05, 0.1, 0.02, '#d8d4ca', { outline: 0.02, segs: 4 });
+  crease.position.set(-3.0, 2.46, 0.2);
   crease.rotation.z = 0.06;
   g.add(crease);
 
-  // ---- sleeping figure (face-down, arm hanging off) ----
-  const person = new THREE.Group();
-  person.position.set(-2.4, 2.55, 0.2);
-
-  const skin = '#d8a07a';
-  const shirt = '#cfc9bb';
-
-  const torso = box(2.6, 0.9, 2.4, shirt);
-  torso.rotation.y = 0.1;
-  person.add(torso);
-
-  const head = outlined(new THREE.SphereGeometry(0.85, 18, 14), toon(skin));
-  head.position.set(-1.7, 0.05, 0.3);
-  person.add(head);
-
-  // dark messy hair (top cap)
-  const hair = outlined(new THREE.SphereGeometry(0.92, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.62), toon('#221c1a'));
-  hair.position.set(-1.72, 0.18, 0.25);
-  hair.rotation.x = -0.5;
-  person.add(hair);
-
-  // arm hanging off the bed edge (front, +z)
-  const upperArm = box(0.7, 0.7, 2.2, shirt);
-  upperArm.position.set(0.2, -0.1, 1.7);
-  person.add(upperArm);
-  const foreArm = outlined(new THREE.CylinderGeometry(0.32, 0.3, 2.0, 12), toon(skin));
-  foreArm.position.set(0.4, -0.9, 2.6);
-  foreArm.rotation.x = 0.5;
-  person.add(foreArm);
-  const hand = outlined(new THREE.SphereGeometry(0.36, 12, 10), toon(skin));
-  hand.position.set(0.45, -1.85, 2.85);
-  person.add(hand);
-
-  g.add(person);
   scene.add(g);
 })();
 
@@ -1388,7 +1824,7 @@ poster(texSisters, 3.2, 4.6, { x: -2.5, y: 6.0 }, WALL_2);
   const g = new THREE.Group();
   const audioX = WALL_INNER.leftX + WALL_GAP + 2.1;
   g.position.set(audioX, 0, 3.0);
-  g.rotation.y = Math.PI - 0.32;
+  g.rotation.y = THREE.MathUtils.degToRad(270);
 
   const cab = box(3.4, 4.6, 2.8, '#2c3d44');
   cab.position.y = 2.3; g.add(cab);
